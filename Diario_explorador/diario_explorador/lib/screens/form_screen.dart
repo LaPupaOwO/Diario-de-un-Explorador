@@ -43,27 +43,27 @@ class _FormScreenState extends State<FormScreen> {
     final colorFondo = esOscuro ? Colors.grey[900] : Colors.white;
     final colorTexto = esOscuro ? Colors.white : Colors.black;
 
-    // Estructura if / else para definir texto y colores del AnimatedContainer según el Switch.
+    // Estructura if / else para definir el texto y los colores del Container según el Switch
     String textoEstadoSwitch = '';
-    Color colorCajaAnimada = Colors.teal.shade50;
-    Color colorBordeAnimado = Colors.teal;
+    Color colorCaja = Colors.teal.shade50;
+    Color colorBorde = Colors.teal;
 
     if (_recomendado == true) {
       textoEstadoSwitch = 'Sí, recomiendo este lugar';
       if (esOscuro == true) {
-        colorCajaAnimada = Colors.teal.shade900;
+        colorCaja = Colors.teal.shade900;
       } else {
-        colorCajaAnimada = Colors.teal.shade50;
+        colorCaja = Colors.teal.shade50;
       }
-      colorBordeAnimado = Colors.teal;
+      colorBorde = Colors.teal;
     } else {
       textoEstadoSwitch = 'No recomiendo este lugar';
       if (esOscuro == true) {
-        colorCajaAnimada = Colors.red.shade900;
+        colorCaja = Colors.red.shade900;
       } else {
-        colorCajaAnimada = Colors.red.shade50;
+        colorCaja = Colors.red.shade50;
       }
-      colorBordeAnimado = Colors.red;
+      colorBorde = Colors.red;
     }
 
     return Scaffold(
@@ -228,14 +228,13 @@ class _FormScreenState extends State<FormScreen> {
 
               const SizedBox(height: 16),
 
-              // En este widget se usa AnimatedContainer (animación sencilla) junto con Switch y setState.
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 300),
+              // En este widget se usa Container (con BoxDecoration) junto con Switch y setState.
+              Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: colorCajaAnimada,
+                  color: colorCaja,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: colorBordeAnimado, width: 2),
+                  border: Border.all(color: colorBorde, width: 2),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -252,7 +251,6 @@ class _FormScreenState extends State<FormScreen> {
                     ),
                     Switch(
                       value: _recomendado,
-                      activeColor: Colors.teal,
                       onChanged: (bool valor) {
                         setState(() {
                           _recomendado = valor;
