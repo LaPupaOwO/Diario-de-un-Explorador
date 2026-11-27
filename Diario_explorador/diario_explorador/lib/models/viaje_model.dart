@@ -1,4 +1,4 @@
-// Fundamentos de Dart: clase modelo con toJson y fromJson para guardarla en SharedPreferences.
+// Clase modelo con toJson y fromJson para guardarla en SharedPreferences
 class ViajeModel {
   final String lugar;
   final String ciudad;
